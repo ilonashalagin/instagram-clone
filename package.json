@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "module-alias": "^2.2.3"
+  }
+}
+"scripts"{
+"start": "NODE_NO_WARNINGS=1 vite"
+}

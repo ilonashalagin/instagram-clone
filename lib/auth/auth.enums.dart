@@ -1,0 +1,1 @@
+enum AuthUserDataToUpdate { displayHome, photoURL }
