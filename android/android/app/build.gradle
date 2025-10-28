@@ -35,7 +35,7 @@ android {
             shrinkResources false
         }
     }
-    namespace = "com.instagramclone.ilona_s.flutter.course.instagram_clone"
+    namespace = "com.instagramclone.flutter.course.instagram_clone"
     compileSdkVersion = flutter.compileSdkVersion
     ndkVersion = "29.0.13113456"
 
