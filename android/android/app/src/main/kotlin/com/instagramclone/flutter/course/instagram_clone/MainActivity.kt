@@ -1,4 +1,5 @@
 package com.instagramclone.flutter.course.instagram_clone
 
-class MainActivity {
-}
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()

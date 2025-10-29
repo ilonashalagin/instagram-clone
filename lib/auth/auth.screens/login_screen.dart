@@ -39,86 +39,90 @@ class _LoginScreenState extends State<LoginScreen> {
             ))),
             Flexible(
               child: AuthScreenPadding(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      children: [
-                        TextInputField(
-                          textInputType: TextInputType.emailAddress,
-                          label: ("email"),
-                          textEditingController: _loginEmailController,
-                        ),
-                        SizedBox(height: AuthConstants.authFormValue),
-                        TextInputField(
-                          textInputType: TextInputType.emailAddress,
-                          obscureText: true,
-                          label: ("password"),
-                          textEditingController: _loginPasswordController,
-                        ),
-                        SizedBox(height: AuthConstants.authFormValue),
-                        SizedBox(
-                            width: double.infinity,
-                            child: FilledButton(
-                                onPressed: () async {
-                                  final email = _loginEmailController.text;
-                                  final password =
-                                      _loginPasswordController.text;
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        children: [
+                          TextInputField(
+                            textInputType: TextInputType.emailAddress,
+                            label: ("email"),
+                            textEditingController: _loginEmailController,
+                          ),
+                          SizedBox(height: AuthConstants.authFormValue),
+                          TextInputField(
+                            textInputType: TextInputType.emailAddress,
+                            obscureText: true,
+                            label: ("password"),
+                            textEditingController: _loginPasswordController,
+                          ),
+                          SizedBox(height: AuthConstants.authFormValue),
+                          SizedBox(
+                              width: double.infinity,
+                              child: FilledButton(
+                                  onPressed: () async {
+                                    final email = _loginEmailController.text;
+                                    final password =
+                                        _loginPasswordController.text;
 
-                                  if (email.isEmpty || password.isEmpty) {
-                                    return;
-                                  }
+                                    if (email.isEmpty || password.isEmpty) {
+                                      return;
+                                    }
 
-                                  setState(() {
-                                    _loading = true;
-                                  });
-                                  final authServiceResponse =
-                                      await Provider.of<UserProfileProvider>(
-                                              context,
-                                              listen: false)
-                                          .loginWithEmailAndPassword(
-                                              email, password);
-                                  String? loginErrorMessage =
-                                      authServiceResponse.errorMessage;
+                                    setState(() {
+                                      _loading = true;
+                                    });
+                                    final authServiceResponse =
+                                        await Provider.of<UserProfileProvider>(
+                                                context,
+                                                listen: false)
+                                            .loginWithEmailAndPassword(
+                                                email, password);
+                                    String? loginErrorMessage =
+                                        authServiceResponse.errorMessage;
 
-                                  if (loginErrorMessage != null) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(
-                                            backgroundColor:
-                                                Colors.red.shade300,
-                                            content: Text(loginErrorMessage)));
-                                    print(loginErrorMessage);
-                                  } else {
-                                    Navigator.pushNamed(
-                                        context, AppRoutes.home);
-                                  }
+                                    if (loginErrorMessage != null) {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(SnackBar(
+                                              backgroundColor:
+                                                  Colors.red.shade300,
+                                              content:
+                                                  Text(loginErrorMessage)));
+                                      print(loginErrorMessage);
+                                    } else {
+                                      Navigator.pushNamed(
+                                          context, AppRoutes.home);
+                                    }
 
-                                  setState(() {
-                                    _loading = false;
-                                  });
-                                },
-                                child: Text("Login"))),
-                        TextButton(
-                            onPressed: () => print("Forgot password"),
-                            child: Text("Forgot password"))
-                      ],
-                    ),
-                    Column(
-                      children: [
-                        OutlinedButton(
-                            onPressed: () =>
-                                Navigator.pushNamed(context, AppRoutes.signup),
-                            child: Text("Create new account")),
-                        TextButton(
-                            onPressed: () => print("Clicked"),
-                            child: Text('canshecode.com',
-                                style: Theme.of(context).brightness ==
-                                        Brightness.dark
-                                    ? const TextStyle(color: Colors.white54)
-                                    : const TextStyle(color: Colors.black54))),
-                      ],
-                    )
-                  ],
+                                    setState(() {
+                                      _loading = false;
+                                    });
+                                  },
+                                  child: Text("Login"))),
+                          TextButton(
+                              onPressed: () => print("Forgot password"),
+                              child: Text("Forgot password"))
+                        ],
+                      ),
+                      Column(
+                        children: [
+                          OutlinedButton(
+                              onPressed: () => Navigator.pushNamed(
+                                  context, AppRoutes.signup),
+                              child: Text("Create new account")),
+                          TextButton(
+                              onPressed: () => print("Clicked"),
+                              child: Text('canshecode.com',
+                                  style: Theme.of(context).brightness ==
+                                          Brightness.dark
+                                      ? const TextStyle(color: Colors.white54)
+                                      : const TextStyle(
+                                          color: Colors.black54))),
+                        ],
+                      )
+                    ],
+                  ),
                 ),
               ),
             )
